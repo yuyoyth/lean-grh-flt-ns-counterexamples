@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Principled Logical Self-Collision Theorems, Static Quotient Cross-Section Distortions, and Source-Code and Dependency-Graph Verification of a Seventeen-Million-Line Dependent-Type Formalization of the Generalized Riemann Hypothesis</title>
+  <link rel="canonical" href="https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/en/01_GRH_17M_Lean_Paradox_and_Autopsy_EN.html">
+  <meta name="description" content="This 52-page mathematical and formal-verification monograph conducts a full-environment source-code and dependency-graph audit of the 17,374,215-line Lean 4 formalization of the Generalized Riemann Hypothesis (GRH) (upstream commit 40e56bab, alongside the 16,571,342-line community pruned edition f1f6d654). Exporting th">
+
+  <!-- Highwire Press / Google Scholar Single-Article Metadata -->
+  <meta name="citation_title" content="Principled Logical Self-Collision Theorems, Static Quotient Cross-Section Distortions, and Source-Code and Dependency-Graph Verification of a Seventeen-Million-Line Dependent-Type Formalization of the Generalized Riemann Hypothesis">
+  <meta name="citation_author" content="Yao, Tinghao">
+  <meta name="citation_publication_date" content="2026/11/22">
+  <meta name="citation_online_date" content="2026/11/22">
+  <meta name="citation_pdf_url" content="https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/en/01_GRH_17M_Lean_Paradox_and_Autopsy_EN.pdf">
+  <meta name="citation_fulltext_html_url" content="https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/en/01_GRH_17M_Lean_Paradox_and_Autopsy_EN.html">
+  <meta name="citation_language" content="en">
+  <meta name="citation_technical_report_institution" content="Independent Mathematical &amp; Formal Verification Monograph">
+  <meta name="citation_keywords" content="Generalized Riemann Hypothesis">
+  <meta name="citation_keywords" content="Lean 4">
+  <meta name="citation_keywords" content="Formal Verification">
+  <meta name="citation_keywords" content="Minimum Directed Vertex Cut">
+  <meta name="citation_keywords" content="kexactB">
+  <meta name="citation_keywords" content="Davenport-Heilbronn Countermodel">
+  <meta name="citation_keywords" content="ZMod.LFunction">
+  <meta name="citation_keywords" content="Representation Quotient Kernel Leakage">
+
+  <!-- Dublin Core Metadata -->
+  <meta name="DC.title" content="Principled Logical Self-Collision Theorems, Static Quotient Cross-Section Distortions, and Source-Code and Dependency-Graph Verification of a Seventeen-Million-Line Dependent-Type Formalization of the Generalized Riemann Hypothesis">
+  <meta name="DC.creator" content="Yao, Tinghao">
+  <meta name="DC.date" content="2026-11-22">
+  <meta name="DC.language" content="en">
+  <meta name="DC.format" content="application/pdf">
+  <meta name="DC.rights" content="CC-BY-4.0">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Principled Logical Self-Collision Theorems, Static Quotient Cross-Section Distortions, and Source-Code and Dependency-Graph Verification of a Seventeen-Million-Line Dependent-Type Formalization of the Generalized Riemann Hypothesis",
+  "name": "Principled Logical Self-Collision Theorems, Static Quotient Cross-Section Distortions, and Source-Code and Dependency-Graph Verification of a Seventeen-Million-Line Dependent-Type Formalization of the Generalized Riemann Hypothesis",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Tinghao Yao",
+      "alternateName": [
+        "Yao, Tinghao",
+        "yth",
+        "yuyoyth"
+      ]
+    }
+  ],
+  "datePublished": "2026-11-22",
+  "inLanguage": "en",
+  "numberOfPages": 52,
+  "url": "https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/en/01_GRH_17M_Lean_Paradox_and_Autopsy_EN.html",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/en/01_GRH_17M_Lean_Paradox_and_Autopsy_EN.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "keywords": [
+    "Generalized Riemann Hypothesis",
+    "Lean 4",
+    "Formal Verification",
+    "Minimum Directed Vertex Cut",
+    "kexactB",
+    "Davenport-Heilbronn Countermodel",
+    "ZMod.LFunction",
+    "Representation Quotient Kernel Leakage"
+  ],
+  "abstract": "This 52-page mathematical and formal-verification monograph conducts a full-environment source-code and dependency-graph audit of the 17,374,215-line Lean 4 formalization of the Generalized Riemann Hypothesis (GRH) (upstream commit 40e56bab, alongside the 16,571,342-line community pruned edition f1f6d654). Exporting the complete checked declaration graph of Main (2,701,132 declaration nodes and 170,706,224 directed dependency edges) establishes four principal structural results: (1) Only 1,478,243 nodes belong to the joint dependency cone of the five top-level GRH theorems, leaving 1,222,889 declarations (45.27% of the repository) completely unreferenced by any main theorem; across the 1,072,980 active nodes separating the prime-multiplicativity / Euler-product source set from the five top-level GRH theorems, the exact minimum internal directed vertex cut has capacity strictly equal to 8 (DirichletCharacter.FactorsThrough, Formalism.VW.critLine, Formalism.VW.rh_of_every, HurwitzZeta.hurwitzZetaEven, UpperTheory.FinalTheorems.everyCharacter, ZMod.LFunction, claimAll, and starRingEnd._proof_2). (2) Sixty-two modules (1,816 declarations) inside the main-theorem dependency cone invoke the custom metaprogramming tactic kexactB defined in Formalism/LocalToGlobal/IndefiniteReal/HeckeNonvanishing/Imports.lean, which elaborates terms with expectedType := none and assigns directly to target metavariables via g.assign, bypassing frontend expected-type unification. (3) The in-cone mutual inductive blocks PrincipalizationCertificate (11 declarations) and OrderCertificate (12 declarations) contain reflexive constructor parameters causing standalone kernel checkers con-leche and con-ron to reject with exit code 2 (reflexive member), after which both checkers were removed from comparator.json. (4) In the critical strip, DirichletCharacter.LFunction reduces to ZMod.LFunction, a pure additive Hurwitz linear combination without multiplicative Euler-product constraints; any zero-exclusion rule factoring solely through this additive quotient and functional-equation symmetry is refuted in Lean 4 (weak_rule_refuted : ¬WeakRule) by the Davenport-Heilbronn non-multiplicative countermodel and the algebraic polynomial P(s) = (s - 1/2)^2 - 1/16 vanishing off the critical line at s = 3/4, while the community pruned edition rewrites proof bodies and typeclass parameters in 10 in-cone CapelliIdentities modules (such as reducing FixPiIff.lean from 8,029 lines to 45 lines).",
+  "isPartOf": {
+    "@type": "Collection",
+    "name": "Counterexamples, Structural Paradoxes & Formal Source-Code Verification for the 17.37M-Line GRH Lean 4 Proof, 13.00M-Line FLT Lean 4 Proof, and 79-Page Navier–Stokes Blow-Up Paper",
+    "identifier": "https://doi.org/10.5281/zenodo.24444378",
+    "url": "https://zenodo.org/records/24444378"
+  },
+  "codeRepository": "https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples"
+}
+  </script>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --fg: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+  --code-bg: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.68;
+}
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2.2rem 1.4rem 3.5rem;
+}
+nav.breadcrumb {
+  font-size: 0.92rem;
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+}
+nav.breadcrumb a { color: var(--accent); text-decoration: none; }
+nav.breadcrumb a:hover { text-decoration: underline; }
+header.hero {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.8rem 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+h1.paper-title {
+  font-size: 1.62rem;
+  line-height: 1.35;
+  margin: 0 0 0.85rem 0;
+  color: #0b132b;
+}
+.subtitle {
+  font-size: 1.08rem;
+  color: var(--muted);
+  margin: 0 0 1rem 0;
+  font-weight: 500;
+}
+.meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  font-size: 0.93rem;
+  color: var(--muted);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.15rem;
+}
+a.btn {
+  display: inline-block;
+  padding: 0.52rem 1rem;
+  border-radius: 6px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--accent);
+}
+a.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+a.btn-secondary {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+section.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.35rem;
+}
+section.card h2 {
+  font-size: 1.22rem;
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+table.monograph-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+table.monograph-table th, table.monograph-table td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+table.monograph-table th {
+  background: var(--code-bg);
+  font-weight: 600;
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+.tag {
+  background: var(--code-bg);
+  color: var(--muted);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.82rem;
+}
+pre {
+  background: var(--code-bg);
+  padding: 0.9rem 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.86rem;
+}
+code {
+  background: var(--code-bg);
+  padding: 0.12rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+pre code { background: transparent; padding: 0; }
+footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 2rem;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="../index.html">← Collection Index (All 6 Bilingual Monographs &amp; Verification Suites)</a>
+    </nav>
+
+    <header class="hero">
+      <h1 class="paper-title">Principled Logical Self-Collision Theorems, Static Quotient Cross-Section Distortions, and Source-Code and Dependency-Graph Verification of a Seventeen-Million-Line Dependent-Type Formalization of the Generalized Riemann Hypothesis</h1>
+      <div class="meta-bar">
+        <span><strong>Author:</strong> Tinghao Yao (yth / yuyoyth)</span>
+        <span><strong>Publication Date:</strong> 2026-11-22</span>
+        <span><strong>Format:</strong> Full-Text Vector PDF (52 pages)</span>
+        <span><strong>License:</strong> CC BY 4.0</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="01_GRH_17M_Lean_Paradox_and_Autopsy_EN.pdf">Download Full-Text Vector PDF (52 pages, 1.01 MB)</a>
+        <a class="btn btn-secondary" href="../zh/01_GRH_17M_Lean_Paradox_and_Autopsy_ZH.html">中文版专著 (56 页矢量 PDF)</a>
+        <a class="btn btn-secondary" href="https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples/blob/v1.0.0/en/01_GRH_17M_Lean_Paradox_and_Autopsy_EN.md">Markdown Source</a>
+        <a class="btn btn-secondary" href="https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples/tree/v1.0.0/reproduction/01_grh_17m_lean">Verification Suite</a>
+      </div>
+    </header>
+
+    <section class="card" id="abstract">
+      <h2>Abstract</h2>
+      <p class="abstract-text">This 52-page mathematical and formal-verification monograph conducts a full-environment source-code and dependency-graph audit of the 17,374,215-line Lean 4 formalization of the Generalized Riemann Hypothesis (GRH) (upstream commit 40e56bab, alongside the 16,571,342-line community pruned edition f1f6d654). Exporting the complete checked declaration graph of Main (2,701,132 declaration nodes and 170,706,224 directed dependency edges) establishes four principal structural results: (1) Only 1,478,243 nodes belong to the joint dependency cone of the five top-level GRH theorems, leaving 1,222,889 declarations (45.27% of the repository) completely unreferenced by any main theorem; across the 1,072,980 active nodes separating the prime-multiplicativity / Euler-product source set from the five top-level GRH theorems, the exact minimum internal directed vertex cut has capacity strictly equal to 8 (DirichletCharacter.FactorsThrough, Formalism.VW.critLine, Formalism.VW.rh_of_every, HurwitzZeta.hurwitzZetaEven, UpperTheory.FinalTheorems.everyCharacter, ZMod.LFunction, claimAll, and starRingEnd._proof_2). (2) Sixty-two modules (1,816 declarations) inside the main-theorem dependency cone invoke the custom metaprogramming tactic kexactB defined in Formalism/LocalToGlobal/IndefiniteReal/HeckeNonvanishing/Imports.lean, which elaborates terms with expectedType := none and assigns directly to target metavariables via g.assign, bypassing frontend expected-type unification. (3) The in-cone mutual inductive blocks PrincipalizationCertificate (11 declarations) and OrderCertificate (12 declarations) contain reflexive constructor parameters causing standalone kernel checkers con-leche and con-ron to reject with exit code 2 (reflexive member), after which both checkers were removed from comparator.json. (4) In the critical strip, DirichletCharacter.LFunction reduces to ZMod.LFunction, a pure additive Hurwitz linear combination without multiplicative Euler-product constraints; any zero-exclusion rule factoring solely through this additive quotient and functional-equation symmetry is refuted in Lean 4 (weak_rule_refuted : ¬WeakRule) by the Davenport-Heilbronn non-multiplicative countermodel and the algebraic polynomial P(s) = (s - 1/2)^2 - 1/16 vanishing off the critical line at s = 3/4, while the community pruned edition rewrites proof bodies and typeclass parameters in 10 in-cone CapelliIdentities modules (such as reducing FixPiIff.lean from 8,029 lines to 45 lines).</p>
+      <div class="tag-list"><span class="tag">Generalized Riemann Hypothesis</span><span class="tag">Lean 4</span><span class="tag">Formal Verification</span><span class="tag">Minimum Directed Vertex Cut</span><span class="tag">kexactB</span><span class="tag">Davenport-Heilbronn Countermodel</span><span class="tag">ZMod.LFunction</span><span class="tag">Representation Quotient Kernel Leakage</span></div>
+    </section>
+
+    <section class="card" id="highlights">
+      <h2>Principal Structural &amp; Mathematical Findings</h2>
+      <ul><li>Full checked declaration graph audit across 2,701,132 nodes and 170,706,224 directed edges: 45.27% (1,222,889 nodes) out-of-cone unreferenced declarations, and an exact 8-vertex minimum directed cut between prime multiplicativity and the five top-level GRH theorems.</li><li>62 in-cone modules (1,816 declarations) invoke custom metaprogramming assignment tactic kexactB with expectedType := none and direct metavariable g.assign.</li><li>Standalone Lean kernel checkers con-leche and con-ron exit with code 2 on in-cone reflexive mutual inductive blocks PrincipalizationCertificate and OrderCertificate.</li><li>Additive Hurwitz quotient degeneration in ZMod.LFunction refuted via Lean 4 verified Davenport-Heilbronn countermodel (weak_rule_refuted : ¬WeakRule) at s = 3/4, plus 10 rewritten in-cone CapelliIdentities modules in f1f6d654.</li></ul>
+    </section>
+
+    <section class="card" id="excerpt">
+      <h2>Opening Excerpt from Full-Text Monograph</h2>
+      <p>At the intersection of classical analytic number theory and modern mechanized formal verification, the most insidious epistemological misconception is to treat the Riemann zeta function $\zeta(s)$ or a Dirichlet $L$ -function $L(s,\chi)$ merely as a static point-value mapping $s \mapsto L(s,\chi)$ on the complex plane, or as a static algebraic record assembled from a handful of detached axioms—meromorphic continuation, a symmetric functional equation, and polynomial growth bounds in vertical strips. Once confined within this static viewpoint, a formalization engineer naturally assumes that if one defines a function object of type $\mathbb{C} \to \mathbb{C}$ inside a dependent type theory (such as Lean 4 with Mathlib ), proves a collection of modular local analytic inequalities across tens of thousands of files, and links seventeen million lines of lemmas until the typechecker reports no syntax or type mismatches, then the non-trivial zeros of the arithmetic $L$ -function have genuinely been confined to the critical line $\mathrm{Re}(s) = 1/2$ .</p><p>Viewed from mathematical first principles, however, the force that binds the infinitely many non-trivial zeros of an arithmetic $L$ -function inside the critical strip $0 \lt \mathrm{Re}(s) \lt 1$ to the critical line $\mathrm{Re}(s) = 1/2$ never originates from isolated point values on a static cross-section. Instead, it originates from a **full-process pointwise causal constraint flow driven by prime multiplicative sieving**, propagating continuously from the half-plane of absolute convergence $\mathrm{Re}(s) \gt 1$ into the critical strip. On $\mathrm{Re}(s) \gt 1$ , the Dirichlet series generated by a completely multiplicative Dirichlet character $\chi$ and its infinite Euler product satisfy the rigid arithmetic identity</p>
+      <p><a href="01_GRH_17M_Lean_Paradox_and_Autopsy_EN.pdf"><strong>→ Read complete 52-page vector PDF monograph (01_GRH_17M_Lean_Paradox_and_Autopsy_EN.pdf)</strong></a></p>
+    </section>
+
+    <section class="card" id="provenance">
+      <h2>Archival Collection &amp; Reproducibility Provenance</h2>
+      <p>
+        This monograph is published as part of the open-access bilingual collection
+        <em>Counterexamples, Structural Paradoxes &amp; Formal Source-Code Verification for the 17.37M-Line GRH Lean 4 Proof, 13.00M-Line FLT Lean 4 Proof, and 79-Page Navier–Stokes Blow-Up Paper</em>:
+      </p>
+      <ul>
+        <li><strong>Zenodo Archival Collection (v1.0.0):</strong> <a href="https://doi.org/10.5281/zenodo.24444378">https://doi.org/10.5281/zenodo.24444378</a> (<a href="https://zenodo.org/records/24444378">Record 24444378</a>; Concept DOI: <a href="https://doi.org/10.5281/zenodo.24444377">10.5281/zenodo.24444377</a>)</li>
+        <li><strong>Source &amp; Zero-Dependency Verification Repository:</strong> <a href="https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples">https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples</a> (immutable tag <code>v1.0.0</code>, path <code>reproduction/01_grh_17m_lean</code>)</li>
+      </ul>
+    </section>
+
+    <footer>
+      Open-Access Scholarly Monograph · CC BY 4.0 · <a href="../index.html">Collection Home</a> · <a href="01_GRH_17M_Lean_Paradox_and_Autopsy_EN.pdf">Direct PDF</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kernel-Leakage Audit of the Co-Author&#x27;s 79-Page Navier–Stokes Finite-Time Blow-Up Paper Proof: Separation of the Fluid-Dynamical True Continuation Body from High-Order Semantic-Drift Artifacts and Closed-Form Counterexamples to the Cross-Plane Singular Measure Seam</title>
+  <link rel="canonical" href="https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/en/03_NS_79p_Paper_Kernel_Leak_and_Counterexamples_EN.html">
+  <meta name="description" content="This 24-page PDE operator-kernel monograph audits the co-author&#x27;s 79-page paper &#x27;Finite-time blow-up for the Navier-Stokes equations&#x27; (upstream commit ad53419d), separating the fluid-dynamical continuation body from static piecewise-chart quotient artifacts. On pages 47-57 (Appendix B, Proposition B.1 / Inequality (B.2">
+
+  <!-- Highwire Press / Google Scholar Single-Article Metadata -->
+  <meta name="citation_title" content="Kernel-Leakage Audit of the Co-Author&#x27;s 79-Page Navier–Stokes Finite-Time Blow-Up Paper Proof: Separation of the Fluid-Dynamical True Continuation Body from High-Order Semantic-Drift Artifacts and Closed-Form Counterexamples to the Cross-Plane Singular Measure Seam">
+  <meta name="citation_author" content="Yao, Tinghao">
+  <meta name="citation_publication_date" content="2026/11/22">
+  <meta name="citation_online_date" content="2026/11/22">
+  <meta name="citation_pdf_url" content="https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/en/03_NS_79p_Paper_Kernel_Leak_and_Counterexamples_EN.pdf">
+  <meta name="citation_fulltext_html_url" content="https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/en/03_NS_79p_Paper_Kernel_Leak_and_Counterexamples_EN.html">
+  <meta name="citation_language" content="en">
+  <meta name="citation_technical_report_institution" content="Independent Mathematical &amp; Formal Verification Monograph">
+  <meta name="citation_keywords" content="Navier-Stokes Equations">
+  <meta name="citation_keywords" content="Finite-Time Blow-Up">
+  <meta name="citation_keywords" content="Distributional Hessian">
+  <meta name="citation_keywords" content="Dirac Surface Measure">
+  <meta name="citation_keywords" content="Closed-Form Counterexamples">
+  <meta name="citation_keywords" content="Solenoidal Vector Fields">
+  <meta name="citation_keywords" content="Collar Curvature-Tax Conservation Law">
+
+  <!-- Dublin Core Metadata -->
+  <meta name="DC.title" content="Kernel-Leakage Audit of the Co-Author&#x27;s 79-Page Navier–Stokes Finite-Time Blow-Up Paper Proof: Separation of the Fluid-Dynamical True Continuation Body from High-Order Semantic-Drift Artifacts and Closed-Form Counterexamples to the Cross-Plane Singular Measure Seam">
+  <meta name="DC.creator" content="Yao, Tinghao">
+  <meta name="DC.date" content="2026-11-22">
+  <meta name="DC.language" content="en">
+  <meta name="DC.format" content="application/pdf">
+  <meta name="DC.rights" content="CC-BY-4.0">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Kernel-Leakage Audit of the Co-Author's 79-Page Navier–Stokes Finite-Time Blow-Up Paper Proof: Separation of the Fluid-Dynamical True Continuation Body from High-Order Semantic-Drift Artifacts and Closed-Form Counterexamples to the Cross-Plane Singular Measure Seam",
+  "name": "Kernel-Leakage Audit of the Co-Author's 79-Page Navier–Stokes Finite-Time Blow-Up Paper Proof: Separation of the Fluid-Dynamical True Continuation Body from High-Order Semantic-Drift Artifacts and Closed-Form Counterexamples to the Cross-Plane Singular Measure Seam",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Tinghao Yao",
+      "alternateName": [
+        "Yao, Tinghao",
+        "yth",
+        "yuyoyth"
+      ]
+    }
+  ],
+  "datePublished": "2026-11-22",
+  "inLanguage": "en",
+  "numberOfPages": 24,
+  "url": "https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/en/03_NS_79p_Paper_Kernel_Leak_and_Counterexamples_EN.html",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/en/03_NS_79p_Paper_Kernel_Leak_and_Counterexamples_EN.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "keywords": [
+    "Navier-Stokes Equations",
+    "Finite-Time Blow-Up",
+    "Distributional Hessian",
+    "Dirac Surface Measure",
+    "Closed-Form Counterexamples",
+    "Solenoidal Vector Fields",
+    "Collar Curvature-Tax Conservation Law"
+  ],
+  "abstract": "This 24-page PDE operator-kernel monograph audits the co-author's 79-page paper 'Finite-time blow-up for the Navier-Stokes equations' (upstream commit ad53419d), separating the fluid-dynamical continuation body from static piecewise-chart quotient artifacts. On pages 47-57 (Appendix B, Proposition B.1 / Inequality (B.20)), the multiplier weights D and Z are constructed as piecewise half-space splines on y_3 > 0 and y_3 < 0 in compactified coordinates sigma = |y|/(1+|y|) and eta = y_3/|y|, yet the twice-integrated divergence-free quadratic form is bounded solely by open-set Lebesgue bulk Hessian norms, omitting the singular Dirac surface measure [∂_z W]_Sigma (e_3 ⊗ e_3) dS_{z=0} across the measure-zero equatorial plane Sigma = {y_3 = 0}. We construct two explicit closed-form smooth divergence-free counterexample families directly refuting Inequality (B.20): (1) Counterexample Family A (compactly supported axisymmetric solenoidal field with profile a(t) = (1 - t^2)_+^4, exact rational moment A = 131072/45045, gradient bound K = 43936/81, and thickness epsilon = 2^{-16} = 1/65536), achieving the exact rational violation margin E_{D_+}(v_epsilon) >= (pi/65536)*(633509743/432432000) > 0 where Proposition B.1 asserts <= 0; and (2) Counterexample Family B (Schwartz Gaussian solenoidal field on the first-order weight seam), where the equatorial surface integral (10395/64) pi^{3/2} c strictly dominates the exterior bulk Hessian term 80 pi^{3/2} c, yielding (RHS_{B.20} - LHS_{B.20})/c > 26311/64 > 400 > 0. Furthermore, we prove the O(delta^{-1}) equatorial collar curvature-tax conservation law (∫_{-delta}^{delta} s_delta''(eta) d eta = 2, max |s_delta''| = 3/(2 delta)) and the three-branch structural invariance trilemma (Theorem 5.4, verified in exact rational arithmetic by suite_6): neither unsealing the unpublished finite-dimensional spline witness behind SHA-256 digest 3f7a335b84b6c763..., nor smoothing the equatorial collar by C^2 quartic splines (which transfers the violation into pure-bulk Hessian readout E_{D_delta}^{cert}/(pi epsilon) >= 2147573301937507667/1611064563204096000 > 1.3 > 0 while driving gradient coefficient I_1 <= -786431/4 < 0), nor appending peripheral lemmas without breaking the page-70 nonlinear vortex-stretching bootstrap can resolve the operator gap.",
+  "isPartOf": {
+    "@type": "Collection",
+    "name": "Counterexamples, Structural Paradoxes & Formal Source-Code Verification for the 17.37M-Line GRH Lean 4 Proof, 13.00M-Line FLT Lean 4 Proof, and 79-Page Navier–Stokes Blow-Up Paper",
+    "identifier": "https://doi.org/10.5281/zenodo.24444378",
+    "url": "https://zenodo.org/records/24444378"
+  },
+  "codeRepository": "https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples"
+}
+  </script>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --fg: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+  --code-bg: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.68;
+}
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2.2rem 1.4rem 3.5rem;
+}
+nav.breadcrumb {
+  font-size: 0.92rem;
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+}
+nav.breadcrumb a { color: var(--accent); text-decoration: none; }
+nav.breadcrumb a:hover { text-decoration: underline; }
+header.hero {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.8rem 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+h1.paper-title {
+  font-size: 1.62rem;
+  line-height: 1.35;
+  margin: 0 0 0.85rem 0;
+  color: #0b132b;
+}
+.subtitle {
+  font-size: 1.08rem;
+  color: var(--muted);
+  margin: 0 0 1rem 0;
+  font-weight: 500;
+}
+.meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  font-size: 0.93rem;
+  color: var(--muted);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.15rem;
+}
+a.btn {
+  display: inline-block;
+  padding: 0.52rem 1rem;
+  border-radius: 6px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--accent);
+}
+a.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+a.btn-secondary {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+section.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.35rem;
+}
+section.card h2 {
+  font-size: 1.22rem;
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+table.monograph-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+table.monograph-table th, table.monograph-table td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+table.monograph-table th {
+  background: var(--code-bg);
+  font-weight: 600;
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+.tag {
+  background: var(--code-bg);
+  color: var(--muted);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.82rem;
+}
+pre {
+  background: var(--code-bg);
+  padding: 0.9rem 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.86rem;
+}
+code {
+  background: var(--code-bg);
+  padding: 0.12rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+pre code { background: transparent; padding: 0; }
+footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 2rem;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="../index.html">← Collection Index (All 6 Bilingual Monographs &amp; Verification Suites)</a>
+    </nav>
+
+    <header class="hero">
+      <h1 class="paper-title">Kernel-Leakage Audit of the Co-Author&#x27;s 79-Page Navier–Stokes Finite-Time Blow-Up Paper Proof: Separation of the Fluid-Dynamical True Continuation Body from High-Order Semantic-Drift Artifacts and Closed-Form Counterexamples to the Cross-Plane Singular Measure Seam</h1>
+      <div class="meta-bar">
+        <span><strong>Author:</strong> Tinghao Yao (yth / yuyoyth)</span>
+        <span><strong>Publication Date:</strong> 2026-11-22</span>
+        <span><strong>Format:</strong> Full-Text Vector PDF (24 pages)</span>
+        <span><strong>License:</strong> CC BY 4.0</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="03_NS_79p_Paper_Kernel_Leak_and_Counterexamples_EN.pdf">Download Full-Text Vector PDF (24 pages, 0.49 MB)</a>
+        <a class="btn btn-secondary" href="../zh/03_NS_79p_Paper_Kernel_Leak_and_Counterexamples_ZH.html">中文版专著 (25 页矢量 PDF)</a>
+        <a class="btn btn-secondary" href="https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples/blob/v1.0.0/en/03_NS_79p_Paper_Kernel_Leak_and_Counterexamples_EN.md">Markdown Source</a>
+        <a class="btn btn-secondary" href="https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples/tree/v1.0.0/reproduction/03_ns_79p_paper">Verification Suite</a>
+      </div>
+    </header>
+
+    <section class="card" id="abstract">
+      <h2>Abstract</h2>
+      <p class="abstract-text">This 24-page PDE operator-kernel monograph audits the co-author&#x27;s 79-page paper &#x27;Finite-time blow-up for the Navier-Stokes equations&#x27; (upstream commit ad53419d), separating the fluid-dynamical continuation body from static piecewise-chart quotient artifacts. On pages 47-57 (Appendix B, Proposition B.1 / Inequality (B.20)), the multiplier weights D and Z are constructed as piecewise half-space splines on y_3 &gt; 0 and y_3 &lt; 0 in compactified coordinates sigma = |y|/(1+|y|) and eta = y_3/|y|, yet the twice-integrated divergence-free quadratic form is bounded solely by open-set Lebesgue bulk Hessian norms, omitting the singular Dirac surface measure [∂_z W]_Sigma (e_3 ⊗ e_3) dS_{z=0} across the measure-zero equatorial plane Sigma = {y_3 = 0}. We construct two explicit closed-form smooth divergence-free counterexample families directly refuting Inequality (B.20): (1) Counterexample Family A (compactly supported axisymmetric solenoidal field with profile a(t) = (1 - t^2)_+^4, exact rational moment A = 131072/45045, gradient bound K = 43936/81, and thickness epsilon = 2^{-16} = 1/65536), achieving the exact rational violation margin E_{D_+}(v_epsilon) &gt;= (pi/65536)*(633509743/432432000) &gt; 0 where Proposition B.1 asserts &lt;= 0; and (2) Counterexample Family B (Schwartz Gaussian solenoidal field on the first-order weight seam), where the equatorial surface integral (10395/64) pi^{3/2} c strictly dominates the exterior bulk Hessian term 80 pi^{3/2} c, yielding (RHS_{B.20} - LHS_{B.20})/c &gt; 26311/64 &gt; 400 &gt; 0. Furthermore, we prove the O(delta^{-1}) equatorial collar curvature-tax conservation law (∫_{-delta}^{delta} s_delta&#x27;&#x27;(eta) d eta = 2, max |s_delta&#x27;&#x27;| = 3/(2 delta)) and the three-branch structural invariance trilemma (Theorem 5.4, verified in exact rational arithmetic by suite_6): neither unsealing the unpublished finite-dimensional spline witness behind SHA-256 digest 3f7a335b84b6c763..., nor smoothing the equatorial collar by C^2 quartic splines (which transfers the violation into pure-bulk Hessian readout E_{D_delta}^{cert}/(pi epsilon) &gt;= 2147573301937507667/1611064563204096000 &gt; 1.3 &gt; 0 while driving gradient coefficient I_1 &lt;= -786431/4 &lt; 0), nor appending peripheral lemmas without breaking the page-70 nonlinear vortex-stretching bootstrap can resolve the operator gap.</p>
+      <div class="tag-list"><span class="tag">Navier-Stokes Equations</span><span class="tag">Finite-Time Blow-Up</span><span class="tag">Distributional Hessian</span><span class="tag">Dirac Surface Measure</span><span class="tag">Closed-Form Counterexamples</span><span class="tag">Solenoidal Vector Fields</span><span class="tag">Collar Curvature-Tax Conservation Law</span></div>
+    </section>
+
+    <section class="card" id="highlights">
+      <h2>Principal Structural &amp; Mathematical Findings</h2>
+      <ul><li>Identifies omission of the equatorial singular Dirac surface measure [∂_z W]_Sigma (e_3 ⊗ e_3) dS_{z=0} across y_3 = 0 in Proposition B.1 / Inequality (B.20) (pp. 47-57).</li><li>Closed-Form Counterexample Family A (compactly supported solenoidal field, epsilon = 1/65536): exact rational violation E_{D_+}(v_epsilon) &gt;= (pi/65536)*(633509743/432432000) &gt; 0.</li><li>Closed-Form Counterexample Family B (Schwartz Gaussian solenoidal field): analytical violation (RHS_{B.20} - LHS_{B.20})/c &gt; 26311/64 &gt; 400 &gt; 0.</li><li>Three-branch structural invariance theorem (Theorem 5.4) proving why neither unsealing SHA-256 witness 3f7a335b... nor C^2 collar smoothing (pure-bulk violation &gt; 13/10 * pi * epsilon, I_1 &lt;= -786431/4 &lt; 0) resolves the discrepancy.</li></ul>
+    </section>
+
+    <section class="card" id="excerpt">
+      <h2>Opening Excerpt from Full-Text Monograph</h2>
+      <p>Throughout a century of modern partial differential equation analysis on the three-dimensional incompressible Navier–Stokes equations, nearly every major controversy surrounding global regularity versus finite-time singularity formation has stemmed from a single, foundational methodological confusion.</p><p>**Analysts routinely mistake a &quot;high-order semantic-drift artifact&quot; produced by projecting a fluid-dynamical operator onto a static observation chart, a piecewise spline grid, or a coarse-grained functional readout for the &quot;true dynamical continuation body&quot; of the fluid continuum along its comoving evolution.**</p>
+      <p><a href="03_NS_79p_Paper_Kernel_Leak_and_Counterexamples_EN.pdf"><strong>→ Read complete 24-page vector PDF monograph (03_NS_79p_Paper_Kernel_Leak_and_Counterexamples_EN.pdf)</strong></a></p>
+    </section>
+
+    <section class="card" id="provenance">
+      <h2>Archival Collection &amp; Reproducibility Provenance</h2>
+      <p>
+        This monograph is published as part of the open-access bilingual collection
+        <em>Counterexamples, Structural Paradoxes &amp; Formal Source-Code Verification for the 17.37M-Line GRH Lean 4 Proof, 13.00M-Line FLT Lean 4 Proof, and 79-Page Navier–Stokes Blow-Up Paper</em>:
+      </p>
+      <ul>
+        <li><strong>Zenodo Archival Collection (v1.0.0):</strong> <a href="https://doi.org/10.5281/zenodo.24444378">https://doi.org/10.5281/zenodo.24444378</a> (<a href="https://zenodo.org/records/24444378">Record 24444378</a>; Concept DOI: <a href="https://doi.org/10.5281/zenodo.24444377">10.5281/zenodo.24444377</a>)</li>
+        <li><strong>Source &amp; Zero-Dependency Verification Repository:</strong> <a href="https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples">https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples</a> (immutable tag <code>v1.0.0</code>, path <code>reproduction/03_ns_79p_paper</code>)</li>
+      </ul>
+    </section>
+
+    <footer>
+      Open-Access Scholarly Monograph · CC BY 4.0 · <a href="../index.html">Collection Home</a> · <a href="03_NS_79p_Paper_Kernel_Leak_and_Counterexamples_EN.pdf">Direct PDF</a>
+    </footer>
+  </div>
+</body>
+</html>

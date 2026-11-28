@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>广义黎曼猜想千万行级依赖类型形式化证明的原理性逻辑相撞定理、静态商截面失实机制与实机声明图核查专论</title>
+  <link rel="canonical" href="https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/zh/01_GRH_17M_Lean_Paradox_and_Autopsy_ZH.html">
+  <meta name="description" content="本 56 页专著对 17,374,215 行广义黎曼猜想（GRH）Lean 4 形式化证明库（原版提交 40e56bab 与社区精简版 16,571,342 行提交 f1f6d654）执行了全环境源码与有向声明依赖图实机核查。通过对导出的 Main 全环境声明图（共 2,701,132 个声明节点、170,706,224 条有向依赖边）进行精确图论与类型论剖析，确立四项核心结论：（1）五大顶层 GRH 主定理的联合依赖锥仅含 1,478,243 个节点，其余 1,222,889 个声明（占全库 45.27%）不处于任何主定理的依赖路径上；在连接素数乘性／欧拉乘积源集与五大顶层主定理的 1,072,980 个活动节点之间，内部最小有向">
+
+  <!-- Highwire Press / Google Scholar Single-Article Metadata -->
+  <meta name="citation_title" content="广义黎曼猜想千万行级依赖类型形式化证明的原理性逻辑相撞定理、静态商截面失实机制与实机声明图核查专论">
+  <meta name="citation_author" content="Yao, Tinghao">
+  <meta name="citation_publication_date" content="2026/11/22">
+  <meta name="citation_online_date" content="2026/11/22">
+  <meta name="citation_pdf_url" content="https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/zh/01_GRH_17M_Lean_Paradox_and_Autopsy_ZH.pdf">
+  <meta name="citation_fulltext_html_url" content="https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/zh/01_GRH_17M_Lean_Paradox_and_Autopsy_ZH.html">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_technical_report_institution" content="Independent Mathematical &amp; Formal Verification Monograph">
+  <meta name="citation_keywords" content="广义黎曼猜想">
+  <meta name="citation_keywords" content="Lean 4 形式化验证">
+  <meta name="citation_keywords" content="最小有向顶点割">
+  <meta name="citation_keywords" content="kexactB 元编程策略">
+  <meta name="citation_keywords" content="Davenport-Heilbronn 反模型">
+  <meta name="citation_keywords" content="ZMod.LFunction 加法退化">
+  <meta name="citation_keywords" content="静态商截面核泄漏">
+
+  <!-- Dublin Core Metadata -->
+  <meta name="DC.title" content="广义黎曼猜想千万行级依赖类型形式化证明的原理性逻辑相撞定理、静态商截面失实机制与实机声明图核查专论">
+  <meta name="DC.creator" content="Yao, Tinghao">
+  <meta name="DC.date" content="2026-11-22">
+  <meta name="DC.language" content="zh">
+  <meta name="DC.format" content="application/pdf">
+  <meta name="DC.rights" content="CC-BY-4.0">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "广义黎曼猜想千万行级依赖类型形式化证明的原理性逻辑相撞定理、静态商截面失实机制与实机声明图核查专论",
+  "name": "广义黎曼猜想千万行级依赖类型形式化证明的原理性逻辑相撞定理、静态商截面失实机制与实机声明图核查专论",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Tinghao Yao",
+      "alternateName": [
+        "Yao, Tinghao",
+        "yth",
+        "yuyoyth"
+      ]
+    }
+  ],
+  "datePublished": "2026-11-22",
+  "inLanguage": "zh",
+  "numberOfPages": 56,
+  "url": "https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/zh/01_GRH_17M_Lean_Paradox_and_Autopsy_ZH.html",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/zh/01_GRH_17M_Lean_Paradox_and_Autopsy_ZH.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "keywords": [
+    "广义黎曼猜想",
+    "Lean 4 形式化验证",
+    "最小有向顶点割",
+    "kexactB 元编程策略",
+    "Davenport-Heilbronn 反模型",
+    "ZMod.LFunction 加法退化",
+    "静态商截面核泄漏"
+  ],
+  "abstract": "本 56 页专著对 17,374,215 行广义黎曼猜想（GRH）Lean 4 形式化证明库（原版提交 40e56bab 与社区精简版 16,571,342 行提交 f1f6d654）执行了全环境源码与有向声明依赖图实机核查。通过对导出的 Main 全环境声明图（共 2,701,132 个声明节点、170,706,224 条有向依赖边）进行精确图论与类型论剖析，确立四项核心结论：（1）五大顶层 GRH 主定理的联合依赖锥仅含 1,478,243 个节点，其余 1,222,889 个声明（占全库 45.27%）不处于任何主定理的依赖路径上；在连接素数乘性／欧拉乘积源集与五大顶层主定理的 1,072,980 个活动节点之间，内部最小有向顶点割容量严格等于 8（分别为 DirichletCharacter.FactorsThrough、Formalism.VW.critLine、Formalism.VW.rh_of_every、HurwitzZeta.hurwitzZetaEven、UpperTheory.FinalTheorems.everyCharacter、ZMod.LFunction、claimAll 与 starRingEnd._proof_2）。（2）位于五大主定理依赖锥内部的 62 个核心模块（共 1,816 个声明）调用了定义于 HeckeNonvanishing/Imports.lean 的自定义元编程策略 kexactB，该策略以 expectedType := none 关闭前端期望类型合一核对并直接调用 g.assign 对目标元变量赋值。（3）主定理依赖锥内的互归纳证书块 PrincipalizationCertificate（11 个入锥声明）与 OrderCertificate（12 个入锥声明）含有自反构造子参数，导致独立内核验证器 con-leche 与 con-ron 均以退出码 2（reflexive member）拒绝通过，随后两个验证器被从 comparator.json 中移除。（4）临界带内 DirichletCharacter.LFunction 退化为无欧拉乘积乘性约束的纯加法 Hurwitz 线性组合 ZMod.LFunction；任何仅经由该加法商空间与函数方程反射对称性分解的弱排零泛函，均在 Lean 4 实机内核中（weak_rule_refuted : ¬WeakRule）被同一商纤维内的 Davenport–Heilbronn 非乘性反模型及在 s = 3/4 处取零的代数多项式 P(s) = (s - 1/2)^2 - 1/16 直接证伪；同时社区精简版改写了 10 个入锥 CapelliIdentities 核心模块的证明体与类型类参数（如将 FixPiIff.lean 由 8,029 行改写为 45 行）。",
+  "isPartOf": {
+    "@type": "Collection",
+    "name": "Counterexamples, Structural Paradoxes & Formal Source-Code Verification for the 17.37M-Line GRH Lean 4 Proof, 13.00M-Line FLT Lean 4 Proof, and 79-Page Navier–Stokes Blow-Up Paper",
+    "identifier": "https://doi.org/10.5281/zenodo.24444378",
+    "url": "https://zenodo.org/records/24444378"
+  },
+  "codeRepository": "https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples"
+}
+  </script>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --fg: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+  --code-bg: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.68;
+}
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2.2rem 1.4rem 3.5rem;
+}
+nav.breadcrumb {
+  font-size: 0.92rem;
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+}
+nav.breadcrumb a { color: var(--accent); text-decoration: none; }
+nav.breadcrumb a:hover { text-decoration: underline; }
+header.hero {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.8rem 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+h1.paper-title {
+  font-size: 1.62rem;
+  line-height: 1.35;
+  margin: 0 0 0.85rem 0;
+  color: #0b132b;
+}
+.subtitle {
+  font-size: 1.08rem;
+  color: var(--muted);
+  margin: 0 0 1rem 0;
+  font-weight: 500;
+}
+.meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  font-size: 0.93rem;
+  color: var(--muted);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.15rem;
+}
+a.btn {
+  display: inline-block;
+  padding: 0.52rem 1rem;
+  border-radius: 6px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--accent);
+}
+a.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+a.btn-secondary {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+section.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.35rem;
+}
+section.card h2 {
+  font-size: 1.22rem;
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+table.monograph-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+table.monograph-table th, table.monograph-table td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+table.monograph-table th {
+  background: var(--code-bg);
+  font-weight: 600;
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+.tag {
+  background: var(--code-bg);
+  color: var(--muted);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.82rem;
+}
+pre {
+  background: var(--code-bg);
+  padding: 0.9rem 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.86rem;
+}
+code {
+  background: var(--code-bg);
+  padding: 0.12rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+pre code { background: transparent; padding: 0; }
+footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 2rem;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="../index.html">← 返回合集总目录（全部 6 卷中英专著与复现套件）</a>
+    </nav>
+
+    <header class="hero">
+      <h1 class="paper-title">广义黎曼猜想千万行级依赖类型形式化证明的原理性逻辑相撞定理、静态商截面失实机制与实机声明图核查专论</h1>
+      <div class="meta-bar">
+        <span><strong>Author:</strong> 姚亭浩 / Tinghao Yao (yth / yuyoyth)</span>
+        <span><strong>Publication Date:</strong> 2026-11-22</span>
+        <span><strong>Format:</strong> Full-Text Vector PDF (56 pages)</span>
+        <span><strong>License:</strong> CC BY 4.0</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="01_GRH_17M_Lean_Paradox_and_Autopsy_ZH.pdf">下载全文矢量 PDF 专著（56 页，2.41 MB）</a>
+        <a class="btn btn-secondary" href="../en/01_GRH_17M_Lean_Paradox_and_Autopsy_EN.html">English Monograph (52-page Vector PDF)</a>
+        <a class="btn btn-secondary" href="https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples/blob/v1.0.0/zh/01_GRH_17M_Lean_Paradox_and_Autopsy_ZH.md">Markdown Source</a>
+        <a class="btn btn-secondary" href="https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples/tree/v1.0.0/reproduction/01_grh_17m_lean">Verification Suite</a>
+      </div>
+    </header>
+
+    <section class="card" id="abstract">
+      <h2>专著摘要 (Abstract)</h2>
+      <p class="abstract-text">本 56 页专著对 17,374,215 行广义黎曼猜想（GRH）Lean 4 形式化证明库（原版提交 40e56bab 与社区精简版 16,571,342 行提交 f1f6d654）执行了全环境源码与有向声明依赖图实机核查。通过对导出的 Main 全环境声明图（共 2,701,132 个声明节点、170,706,224 条有向依赖边）进行精确图论与类型论剖析，确立四项核心结论：（1）五大顶层 GRH 主定理的联合依赖锥仅含 1,478,243 个节点，其余 1,222,889 个声明（占全库 45.27%）不处于任何主定理的依赖路径上；在连接素数乘性／欧拉乘积源集与五大顶层主定理的 1,072,980 个活动节点之间，内部最小有向顶点割容量严格等于 8（分别为 DirichletCharacter.FactorsThrough、Formalism.VW.critLine、Formalism.VW.rh_of_every、HurwitzZeta.hurwitzZetaEven、UpperTheory.FinalTheorems.everyCharacter、ZMod.LFunction、claimAll 与 starRingEnd._proof_2）。（2）位于五大主定理依赖锥内部的 62 个核心模块（共 1,816 个声明）调用了定义于 HeckeNonvanishing/Imports.lean 的自定义元编程策略 kexactB，该策略以 expectedType := none 关闭前端期望类型合一核对并直接调用 g.assign 对目标元变量赋值。（3）主定理依赖锥内的互归纳证书块 PrincipalizationCertificate（11 个入锥声明）与 OrderCertificate（12 个入锥声明）含有自反构造子参数，导致独立内核验证器 con-leche 与 con-ron 均以退出码 2（reflexive member）拒绝通过，随后两个验证器被从 comparator.json 中移除。（4）临界带内 DirichletCharacter.LFunction 退化为无欧拉乘积乘性约束的纯加法 Hurwitz 线性组合 ZMod.LFunction；任何仅经由该加法商空间与函数方程反射对称性分解的弱排零泛函，均在 Lean 4 实机内核中（weak_rule_refuted : ¬WeakRule）被同一商纤维内的 Davenport–Heilbronn 非乘性反模型及在 s = 3/4 处取零的代数多项式 P(s) = (s - 1/2)^2 - 1/16 直接证伪；同时社区精简版改写了 10 个入锥 CapelliIdentities 核心模块的证明体与类型类参数（如将 FixPiIff.lean 由 8,029 行改写为 45 行）。</p>
+      <div class="tag-list"><span class="tag">广义黎曼猜想</span><span class="tag">Lean 4 形式化验证</span><span class="tag">最小有向顶点割</span><span class="tag">kexactB 元编程策略</span><span class="tag">Davenport-Heilbronn 反模型</span><span class="tag">ZMod.LFunction 加法退化</span><span class="tag">静态商截面核泄漏</span></div>
+    </section>
+
+    <section class="card" id="highlights">
+      <h2>核心结构核查结论与闭式定理</h2>
+      <ul><li>全环境 2,701,132 节点、170,706,224 有向边声明图核查：45.27%（1,222,889 节点）处于主定理依赖锥外，素数乘性源集至五大主定理的最小有向顶点割容量严格等于 8。</li><li>62 个入锥核心模块（1,816 个声明）调用自定义元编程赋值策略 kexactB（expectedType := none + g.assign）绕过前端期望类型合一。</li><li>入锥互归纳块 PrincipalizationCertificate 与 OrderCertificate 触发独立内核检查器 con-leche 与 con-ron 退出码 2 拒绝。</li><li>ZMod.LFunction 退化为纯加法 Hurwitz 组合，经 Lean 4 实机验证被 Davenport–Heilbronn 反模型与 s = 3/4 代数多项式证伪（weak_rule_refuted : ¬WeakRule）。</li></ul>
+    </section>
+
+    <section class="card" id="excerpt">
+      <h2>专著导论原文节选</h2>
+      <p>在经典解析数论与现代形式化验证的交汇处，一个常见且具有深远影响的方法论误区，是将黎曼 $\zeta$ 函数或 Dirichlet $L$ 函数 $L(s,\chi)$ 仅仅看作复平面上的一个静态点值映射 $s \mapsto L(s,\chi)$ ，或者看作由“亚纯延拓、对称函数方程、垂直带多项式增长界”这几条孤立公理拼装而成的静态代数结构。一旦落入这种静态视角，形式化工作者就会自然而然地以为：只要在依赖类型论（如 Lean 4 与 Mathlib ）中定义出一个类型签名为 $\mathbb{C} \to \mathbb{C}$ 的函数对象，并分模块证明它满足若干局部解析不等式，将成百上千万行引理在语法上拼接闭合，就等于在形式系统内部真正锁定了算术 $L$ 函数的非平凡零点分布。</p><p>然而，从数学的第一性原理审视，算术 $L$ 函数之所以能够将临界带 $0 \lt \mathrm{Re}(s) \lt 1$ 内的无穷非平凡零点死死约束在临界线 $\mathrm{Re}(s) = 1/2$ 上，其根本驱动力绝不来自某一个静态截面上的孤立点值，而是来自从绝对收敛右半平面 $\mathrm{Re}(s) \gt 1$ 向临界带全过程逐点传导的素数乘性筛因果流。在 $\mathrm{Re}(s) \gt 1$ 上，完全乘性 Dirichlet 特征 $\chi$ 所生成的无穷级数与无穷 Euler 乘积满足刚性恒等式：</p>
+      <p><a href="01_GRH_17M_Lean_Paradox_and_Autopsy_ZH.pdf"><strong>→ Read complete 56-page vector PDF monograph (01_GRH_17M_Lean_Paradox_and_Autopsy_ZH.pdf)</strong></a></p>
+    </section>
+
+    <section class="card" id="provenance">
+      <h2>所属永久归档合集与可复现验证套件</h2>
+      <p>
+        This monograph is published as part of the open-access bilingual collection
+        <em>Counterexamples, Structural Paradoxes &amp; Formal Source-Code Verification for the 17.37M-Line GRH Lean 4 Proof, 13.00M-Line FLT Lean 4 Proof, and 79-Page Navier–Stokes Blow-Up Paper</em>:
+      </p>
+      <ul>
+        <li><strong>Zenodo Archival Collection (v1.0.0):</strong> <a href="https://doi.org/10.5281/zenodo.24444378">https://doi.org/10.5281/zenodo.24444378</a> (<a href="https://zenodo.org/records/24444378">Record 24444378</a>; Concept DOI: <a href="https://doi.org/10.5281/zenodo.24444377">10.5281/zenodo.24444377</a>)</li>
+        <li><strong>Source &amp; Zero-Dependency Verification Repository:</strong> <a href="https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples">https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples</a> (immutable tag <code>v1.0.0</code>, path <code>reproduction/01_grh_17m_lean</code>)</li>
+      </ul>
+    </section>
+
+    <footer>
+      Open-Access Scholarly Monograph · CC BY 4.0 · <a href="../index.html">Collection Home</a> · <a href="01_GRH_17M_Lean_Paradox_and_Autopsy_ZH.pdf">Direct PDF</a>
+    </footer>
+  </div>
+</body>
+</html>

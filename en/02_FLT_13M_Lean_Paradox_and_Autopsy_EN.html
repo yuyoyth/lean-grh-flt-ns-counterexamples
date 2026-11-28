@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internal Arithmetic Structural Ruptures, Vacuous Carrier Degeneration, and a Mathematician&#x27;s Diagnostic Guide to the Thirteen-Million-Line Formalization of Fermat&#x27;s Last Theorem (A Closed-Form Monograph in Arithmetic Algebraic Geometry and Formal Logic)</title>
+  <link rel="canonical" href="https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/en/02_FLT_13M_Lean_Paradox_and_Autopsy_EN.html">
+  <meta name="description" content="This 45-page closed-form monograph in arithmetic algebraic geometry and formal logic examines the internal proof spine of the 13,004,119-line Lean 4 formalization of Fermat&#x27;s Last Theorem (60,475 modules, 295,110 theorems, and 145,003 definitions), separating the syntactic Visible Static Theorem-Signature Stratum from ">
+
+  <!-- Highwire Press / Google Scholar Single-Article Metadata -->
+  <meta name="citation_title" content="Internal Arithmetic Structural Ruptures, Vacuous Carrier Degeneration, and a Mathematician&#x27;s Diagnostic Guide to the Thirteen-Million-Line Formalization of Fermat&#x27;s Last Theorem (A Closed-Form Monograph in Arithmetic Algebraic Geometry and Formal Logic)">
+  <meta name="citation_author" content="Yao, Tinghao">
+  <meta name="citation_publication_date" content="2026/11/22">
+  <meta name="citation_online_date" content="2026/11/22">
+  <meta name="citation_pdf_url" content="https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/en/02_FLT_13M_Lean_Paradox_and_Autopsy_EN.pdf">
+  <meta name="citation_fulltext_html_url" content="https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/en/02_FLT_13M_Lean_Paradox_and_Autopsy_EN.html">
+  <meta name="citation_language" content="en">
+  <meta name="citation_technical_report_institution" content="Independent Mathematical &amp; Formal Verification Monograph">
+  <meta name="citation_keywords" content="Fermat&#x27;s Last Theorem">
+  <meta name="citation_keywords" content="Lean 4">
+  <meta name="citation_keywords" content="Formal Verification">
+  <meta name="citation_keywords" content="Hellegouarch-Frey Curve">
+  <meta name="citation_keywords" content="Ribet Level Lowering">
+  <meta name="citation_keywords" content="Mazur Isogeny Theorem">
+  <meta name="citation_keywords" content="Minimal Weierstrass Model">
+  <meta name="citation_keywords" content="Vacuous Carrier Short-Circuit">
+
+  <!-- Dublin Core Metadata -->
+  <meta name="DC.title" content="Internal Arithmetic Structural Ruptures, Vacuous Carrier Degeneration, and a Mathematician&#x27;s Diagnostic Guide to the Thirteen-Million-Line Formalization of Fermat&#x27;s Last Theorem (A Closed-Form Monograph in Arithmetic Algebraic Geometry and Formal Logic)">
+  <meta name="DC.creator" content="Yao, Tinghao">
+  <meta name="DC.date" content="2026-11-22">
+  <meta name="DC.language" content="en">
+  <meta name="DC.format" content="application/pdf">
+  <meta name="DC.rights" content="CC-BY-4.0">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Internal Arithmetic Structural Ruptures, Vacuous Carrier Degeneration, and a Mathematician's Diagnostic Guide to the Thirteen-Million-Line Formalization of Fermat's Last Theorem (A Closed-Form Monograph in Arithmetic Algebraic Geometry and Formal Logic)",
+  "name": "Internal Arithmetic Structural Ruptures, Vacuous Carrier Degeneration, and a Mathematician's Diagnostic Guide to the Thirteen-Million-Line Formalization of Fermat's Last Theorem (A Closed-Form Monograph in Arithmetic Algebraic Geometry and Formal Logic)",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Tinghao Yao",
+      "alternateName": [
+        "Yao, Tinghao",
+        "yth",
+        "yuyoyth"
+      ]
+    }
+  ],
+  "datePublished": "2026-11-22",
+  "inLanguage": "en",
+  "numberOfPages": 45,
+  "url": "https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/en/02_FLT_13M_Lean_Paradox_and_Autopsy_EN.html",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/en/02_FLT_13M_Lean_Paradox_and_Autopsy_EN.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "keywords": [
+    "Fermat's Last Theorem",
+    "Lean 4",
+    "Formal Verification",
+    "Hellegouarch-Frey Curve",
+    "Ribet Level Lowering",
+    "Mazur Isogeny Theorem",
+    "Minimal Weierstrass Model",
+    "Vacuous Carrier Short-Circuit"
+  ],
+  "abstract": "This 45-page closed-form monograph in arithmetic algebraic geometry and formal logic examines the internal proof spine of the 13,004,119-line Lean 4 formalization of Fermat's Last Theorem (60,475 modules, 295,110 theorems, and 145,003 definitions), separating the syntactic Visible Static Theorem-Signature Stratum from the Cross-Stage Implicit Arithmetic Coupling Flow required by the Frey-Hellegouarch-Serre-Ribet-Mazur-Wiles-Taylor-Wiles architecture. Source-code and zero-dependency Lean 4 kernel probes establish four structural ruptures: (1) Defs_FreyPackage.lean embeds the counterfactual Diophantine identity hFLT : a^p + b^p = c^p directly into the base structure FreyPackage; in S_FreyPackage_frey_no_cofixed_small.lean (p = 5, 7, 13) and S_FreyPackage_frey_no_cofixed_eleven.lean (p = 11), Mazur isogeny exclusion is proved with zero elliptic-curve or Galois-representation geometry by applying pre-imported fixed-exponent Fermat theorems (fermatLastTheoremFive/Seven/Eleven/Thirteen) to P.hFLT and invoking False.elim (an identical proof term establishes ∀ P : FreyPackage, P.p = 11 → (0 = 1) in Lean 4.33.1). (2) In Defs_ModularityPrep.lean, IsModular(E) existentially erases the binding between modular level N and the conductor radical Supp(abc) (collapsing newform level N_1 = 15 and oldform multiple N_2 = 105); consequently, S_FreyPackage_level_lowering_to_two.lean (line 129) sets set_option linter.unusedVariables false and never references its explicit modularity premise hmod : IsModular P.freyCurve (0 occurrences in the proof term). (3) In S_FreyPackage_level_lowering_to_two_of_conductorLevel.lean (lines 113-170), odd-prime elimination yields only M | 2 (M ∈ {1, 2}) without preserving the lower guard 2 | M, and lines 156-170 prematurely invoke terminal vanishing theorems S_2(Gamma_0(1)) = 0 and S_2(Gamma_0(2)) = 0 inside level-lowering to trigger False.elim and non-constructively fabricate a non-zero level-2 cusp form. (4) Defined on raw integer Weierstrass tuples without minimal-model quotient normalization, IsSemistableModel flips truth value from True to False on the conductor-11 semistable curve E_11 : y^2 + y = x^3 - x^2 - 10x - 20 (c_4 = 496, Delta = -11^5) under the rational isomorphism (x, y) ↦ (4x, 8y) (scaling unit u = 2).",
+  "isPartOf": {
+    "@type": "Collection",
+    "name": "Counterexamples, Structural Paradoxes & Formal Source-Code Verification for the 17.37M-Line GRH Lean 4 Proof, 13.00M-Line FLT Lean 4 Proof, and 79-Page Navier–Stokes Blow-Up Paper",
+    "identifier": "https://doi.org/10.5281/zenodo.24444378",
+    "url": "https://zenodo.org/records/24444378"
+  },
+  "codeRepository": "https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples"
+}
+  </script>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --fg: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+  --code-bg: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.68;
+}
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2.2rem 1.4rem 3.5rem;
+}
+nav.breadcrumb {
+  font-size: 0.92rem;
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+}
+nav.breadcrumb a { color: var(--accent); text-decoration: none; }
+nav.breadcrumb a:hover { text-decoration: underline; }
+header.hero {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.8rem 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+h1.paper-title {
+  font-size: 1.62rem;
+  line-height: 1.35;
+  margin: 0 0 0.85rem 0;
+  color: #0b132b;
+}
+.subtitle {
+  font-size: 1.08rem;
+  color: var(--muted);
+  margin: 0 0 1rem 0;
+  font-weight: 500;
+}
+.meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  font-size: 0.93rem;
+  color: var(--muted);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.15rem;
+}
+a.btn {
+  display: inline-block;
+  padding: 0.52rem 1rem;
+  border-radius: 6px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--accent);
+}
+a.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+a.btn-secondary {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+section.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.35rem;
+}
+section.card h2 {
+  font-size: 1.22rem;
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+table.monograph-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+table.monograph-table th, table.monograph-table td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+table.monograph-table th {
+  background: var(--code-bg);
+  font-weight: 600;
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+.tag {
+  background: var(--code-bg);
+  color: var(--muted);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.82rem;
+}
+pre {
+  background: var(--code-bg);
+  padding: 0.9rem 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.86rem;
+}
+code {
+  background: var(--code-bg);
+  padding: 0.12rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+pre code { background: transparent; padding: 0; }
+footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 2rem;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="../index.html">← Collection Index (All 6 Bilingual Monographs &amp; Verification Suites)</a>
+    </nav>
+
+    <header class="hero">
+      <h1 class="paper-title">Internal Arithmetic Structural Ruptures, Vacuous Carrier Degeneration, and a Mathematician&#x27;s Diagnostic Guide to the Thirteen-Million-Line Formalization of Fermat&#x27;s Last Theorem (A Closed-Form Monograph in Arithmetic Algebraic Geometry and Formal Logic)</h1>
+      <div class="meta-bar">
+        <span><strong>Author:</strong> Tinghao Yao (yth / yuyoyth)</span>
+        <span><strong>Publication Date:</strong> 2026-11-22</span>
+        <span><strong>Format:</strong> Full-Text Vector PDF (45 pages)</span>
+        <span><strong>License:</strong> CC BY 4.0</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="02_FLT_13M_Lean_Paradox_and_Autopsy_EN.pdf">Download Full-Text Vector PDF (45 pages, 0.90 MB)</a>
+        <a class="btn btn-secondary" href="../zh/02_FLT_13M_Lean_Paradox_and_Autopsy_ZH.html">中文版专著 (36 页矢量 PDF)</a>
+        <a class="btn btn-secondary" href="https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples/blob/v1.0.0/en/02_FLT_13M_Lean_Paradox_and_Autopsy_EN.md">Markdown Source</a>
+        <a class="btn btn-secondary" href="https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples/tree/v1.0.0/reproduction/02_flt_13m_lean">Verification Suite</a>
+      </div>
+    </header>
+
+    <section class="card" id="abstract">
+      <h2>Abstract</h2>
+      <p class="abstract-text">This 45-page closed-form monograph in arithmetic algebraic geometry and formal logic examines the internal proof spine of the 13,004,119-line Lean 4 formalization of Fermat&#x27;s Last Theorem (60,475 modules, 295,110 theorems, and 145,003 definitions), separating the syntactic Visible Static Theorem-Signature Stratum from the Cross-Stage Implicit Arithmetic Coupling Flow required by the Frey-Hellegouarch-Serre-Ribet-Mazur-Wiles-Taylor-Wiles architecture. Source-code and zero-dependency Lean 4 kernel probes establish four structural ruptures: (1) Defs_FreyPackage.lean embeds the counterfactual Diophantine identity hFLT : a^p + b^p = c^p directly into the base structure FreyPackage; in S_FreyPackage_frey_no_cofixed_small.lean (p = 5, 7, 13) and S_FreyPackage_frey_no_cofixed_eleven.lean (p = 11), Mazur isogeny exclusion is proved with zero elliptic-curve or Galois-representation geometry by applying pre-imported fixed-exponent Fermat theorems (fermatLastTheoremFive/Seven/Eleven/Thirteen) to P.hFLT and invoking False.elim (an identical proof term establishes ∀ P : FreyPackage, P.p = 11 → (0 = 1) in Lean 4.33.1). (2) In Defs_ModularityPrep.lean, IsModular(E) existentially erases the binding between modular level N and the conductor radical Supp(abc) (collapsing newform level N_1 = 15 and oldform multiple N_2 = 105); consequently, S_FreyPackage_level_lowering_to_two.lean (line 129) sets set_option linter.unusedVariables false and never references its explicit modularity premise hmod : IsModular P.freyCurve (0 occurrences in the proof term). (3) In S_FreyPackage_level_lowering_to_two_of_conductorLevel.lean (lines 113-170), odd-prime elimination yields only M | 2 (M ∈ {1, 2}) without preserving the lower guard 2 | M, and lines 156-170 prematurely invoke terminal vanishing theorems S_2(Gamma_0(1)) = 0 and S_2(Gamma_0(2)) = 0 inside level-lowering to trigger False.elim and non-constructively fabricate a non-zero level-2 cusp form. (4) Defined on raw integer Weierstrass tuples without minimal-model quotient normalization, IsSemistableModel flips truth value from True to False on the conductor-11 semistable curve E_11 : y^2 + y = x^3 - x^2 - 10x - 20 (c_4 = 496, Delta = -11^5) under the rational isomorphism (x, y) ↦ (4x, 8y) (scaling unit u = 2).</p>
+      <div class="tag-list"><span class="tag">Fermat&#x27;s Last Theorem</span><span class="tag">Lean 4</span><span class="tag">Formal Verification</span><span class="tag">Hellegouarch-Frey Curve</span><span class="tag">Ribet Level Lowering</span><span class="tag">Mazur Isogeny Theorem</span><span class="tag">Minimal Weierstrass Model</span><span class="tag">Vacuous Carrier Short-Circuit</span></div>
+    </section>
+
+    <section class="card" id="highlights">
+      <h2>Principal Structural &amp; Mathematical Findings</h2>
+      <ul><li>Small-prime Mazur isogeny exclusion for p ∈ {5, 7, 11, 13} short-circuited via counterfactual P.hFLT and pre-imported fixed-exponent FLT + False.elim with zero elliptic-curve deduction.</li><li>Existential erasure of conductor-radical coupling in IsModular(E), leaving modularity premise hmod completely unreferenced (0 occurrences) under set_option linter.unusedVariables false.</li><li>Premature invocation of terminal cusp-form vanishing S_2(Gamma_0(1)) = 0 and S_2(Gamma_0(2)) = 0 inside level-lowering to non-constructively produce a level-2 eigenform via False.elim.</li><li>Non-invariance of raw integer IsSemistableModel on the conductor-11 curve E_11 under u = 2 rational Weierstrass coordinate scaling (x, y) ↦ (4x, 8y).</li></ul>
+    </section>
+
+    <section class="card" id="excerpt">
+      <h2>Opening Excerpt from Full-Text Monograph</h2>
+      <p>At the intersection of modern arithmetic algebraic geometry and mechanized formal verification, a foundational methodological question arises: when a formal proof repository comprising tens of thousands of modules and over thirteen million lines of code passes a static type-checking kernel, to what extent does that certification genuinely faithfully reproduce the arithmetic and geometric mechanism of the classical mathematical proof?</p><p>Addressing the thirteen-million-line formalization of Fermat&#x27;s Last Theorem (reported upstream scale: 60,475 modules, 295,110 theorems, and 145,003 definitions), this monograph operates entirely within the internal mathematics of arithmetic algebraic geometry, the theory of minimal Weierstrass models of elliptic curves, the level-lowering mechanism for residual Galois representations, and dependent type theory. By tracing the core definitions and main proof spine module by module, and by subjecting them to exact arithmetic stress tests using the conductor-11 semistable elliptic curve specimen and the Pythagorean boundary specimen at exponent 2, we uncover a deep structural phenomenon pervasive in large-scale formal proof engineering.</p>
+      <p><a href="02_FLT_13M_Lean_Paradox_and_Autopsy_EN.pdf"><strong>→ Read complete 45-page vector PDF monograph (02_FLT_13M_Lean_Paradox_and_Autopsy_EN.pdf)</strong></a></p>
+    </section>
+
+    <section class="card" id="provenance">
+      <h2>Archival Collection &amp; Reproducibility Provenance</h2>
+      <p>
+        This monograph is published as part of the open-access bilingual collection
+        <em>Counterexamples, Structural Paradoxes &amp; Formal Source-Code Verification for the 17.37M-Line GRH Lean 4 Proof, 13.00M-Line FLT Lean 4 Proof, and 79-Page Navier–Stokes Blow-Up Paper</em>:
+      </p>
+      <ul>
+        <li><strong>Zenodo Archival Collection (v1.0.0):</strong> <a href="https://doi.org/10.5281/zenodo.24444378">https://doi.org/10.5281/zenodo.24444378</a> (<a href="https://zenodo.org/records/24444378">Record 24444378</a>; Concept DOI: <a href="https://doi.org/10.5281/zenodo.24444377">10.5281/zenodo.24444377</a>)</li>
+        <li><strong>Source &amp; Zero-Dependency Verification Repository:</strong> <a href="https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples">https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples</a> (immutable tag <code>v1.0.0</code>, path <code>reproduction/02_flt_13m_lean</code>)</li>
+      </ul>
+    </section>
+
+    <footer>
+      Open-Access Scholarly Monograph · CC BY 4.0 · <a href="../index.html">Collection Home</a> · <a href="02_FLT_13M_Lean_Paradox_and_Autopsy_EN.pdf">Direct PDF</a>
+    </footer>
+  </div>
+</body>
+</html>

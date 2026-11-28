@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>千万行级费马大定理形式化证明的内部算术结构断层、空域退化机制与数学家查错指南（纯闭式算术几何与形式逻辑专著）</title>
+  <link rel="canonical" href="https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/zh/02_FLT_13M_Lean_Paradox_and_Autopsy_ZH.html">
+  <meta name="description" content="本 36 页纯闭式算术几何与形式逻辑专著深入剖析 13,004,119 行费马大定理（FLT）Lean 4 形式化工程的主干证明链，严格区分顶层类型检查器可见的“静态签名可见层”与经典 Wiles–Taylor-Wiles–Ribet–Mazur–Frey 证明赖以成立的“跨阶段隐式算术耦合流”。源码追踪与零外部依赖 Lean 4 内核探针共同锁定四处核心算术结构断层：（1）Defs_FreyPackage.lean 将反事实丢番图等式 hFLT : a^p + b^p = c^p 直接内置于底空间结构体 FreyPackage；在 S_FreyPackage_frey_no_cofixed_small.lean（p = 5, 7,">
+
+  <!-- Highwire Press / Google Scholar Single-Article Metadata -->
+  <meta name="citation_title" content="千万行级费马大定理形式化证明的内部算术结构断层、空域退化机制与数学家查错指南（纯闭式算术几何与形式逻辑专著）">
+  <meta name="citation_author" content="Yao, Tinghao">
+  <meta name="citation_publication_date" content="2026/11/22">
+  <meta name="citation_online_date" content="2026/11/22">
+  <meta name="citation_pdf_url" content="https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/zh/02_FLT_13M_Lean_Paradox_and_Autopsy_ZH.pdf">
+  <meta name="citation_fulltext_html_url" content="https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/zh/02_FLT_13M_Lean_Paradox_and_Autopsy_ZH.html">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_technical_report_institution" content="Independent Mathematical &amp; Formal Verification Monograph">
+  <meta name="citation_keywords" content="费马大定理">
+  <meta name="citation_keywords" content="Lean 4 形式化验证">
+  <meta name="citation_keywords" content="Hellegouarch-Frey 曲线">
+  <meta name="citation_keywords" content="Ribet 降水平定理">
+  <meta name="citation_keywords" content="Mazur 同源定理">
+  <meta name="citation_keywords" content="极小 Weierstrass 模型">
+  <meta name="citation_keywords" content="空域爆炸短路">
+
+  <!-- Dublin Core Metadata -->
+  <meta name="DC.title" content="千万行级费马大定理形式化证明的内部算术结构断层、空域退化机制与数学家查错指南（纯闭式算术几何与形式逻辑专著）">
+  <meta name="DC.creator" content="Yao, Tinghao">
+  <meta name="DC.date" content="2026-11-22">
+  <meta name="DC.language" content="zh">
+  <meta name="DC.format" content="application/pdf">
+  <meta name="DC.rights" content="CC-BY-4.0">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "千万行级费马大定理形式化证明的内部算术结构断层、空域退化机制与数学家查错指南（纯闭式算术几何与形式逻辑专著）",
+  "name": "千万行级费马大定理形式化证明的内部算术结构断层、空域退化机制与数学家查错指南（纯闭式算术几何与形式逻辑专著）",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Tinghao Yao",
+      "alternateName": [
+        "Yao, Tinghao",
+        "yth",
+        "yuyoyth"
+      ]
+    }
+  ],
+  "datePublished": "2026-11-22",
+  "inLanguage": "zh",
+  "numberOfPages": 36,
+  "url": "https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/zh/02_FLT_13M_Lean_Paradox_and_Autopsy_ZH.html",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://yuyoyth.github.io/lean-grh-flt-ns-counterexamples/zh/02_FLT_13M_Lean_Paradox_and_Autopsy_ZH.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "keywords": [
+    "费马大定理",
+    "Lean 4 形式化验证",
+    "Hellegouarch-Frey 曲线",
+    "Ribet 降水平定理",
+    "Mazur 同源定理",
+    "极小 Weierstrass 模型",
+    "空域爆炸短路"
+  ],
+  "abstract": "本 36 页纯闭式算术几何与形式逻辑专著深入剖析 13,004,119 行费马大定理（FLT）Lean 4 形式化工程的主干证明链，严格区分顶层类型检查器可见的“静态签名可见层”与经典 Wiles–Taylor-Wiles–Ribet–Mazur–Frey 证明赖以成立的“跨阶段隐式算术耦合流”。源码追踪与零外部依赖 Lean 4 内核探针共同锁定四处核心算术结构断层：（1）Defs_FreyPackage.lean 将反事实丢番图等式 hFLT : a^p + b^p = c^p 直接内置于底空间结构体 FreyPackage；在 S_FreyPackage_frey_no_cofixed_small.lean（p = 5, 7, 13）与 S_FreyPackage_frey_no_cofixed_eleven.lean（p = 11）中，小素数 Mazur 无共不动同源线引理未进行任何椭圆曲线同源或伽罗瓦表示几何推理，而是直接调用预先导入的固定指数费马定理（fermatLastTheoremFive/Seven/Eleven/Thirteen）与 P.hFLT 对撞产生矛盾 False 并经由 False.elim 导出结论（在完全相同前提下可在 Lean 4.33.1 内核中证出 ∀ P : FreyPackage, P.p = 11 → (0 = 1)）。（2）Defs_ModularityPrep.lean 中的 IsModular(E) 用存在量词擦除了模水平 N 与导子无平方根基 Supp(abc) 的耦合绑定（使新形式水平 N_1 = 15 与旧形式倍增水平 N_2 = 105 不可区分），导致主降水平文件 S_FreyPackage_level_lowering_to_two.lean 第 129 行显式关闭未用变量警告（set_option linter.unusedVariables false），对模块化前提形参 hmod : IsModular P.freyCurve 的实际引用次数为 0。（3）在 S_FreyPackage_level_lowering_to_two_of_conductorLevel.lean 第 113–170 行中，奇素数消去归纳仅得 M | 2（M ∈ {1, 2}，丢失下界守卫 2 | M），代码遂在第 156–170 行于降水平引理内部提前调用终局零空间定理 S_2(Gamma_0(1)) = 0 与 S_2(Gamma_0(2)) = 0 触发 False.elim，非构造性地凭空生成水平 2 非零尖点形式。（4）裸整系数谓词 IsSemistableModel 未对局部／全局极小模型商空间规范化，在导子为 11 的半稳定椭圆曲线 E_11 : y^2 + y = x^3 - x^2 - 10x - 20（c_4 = 496, Delta = -11^5）上经 u = 2 有理同构缩放 (x, y) ↦ (4x, 8y) 后真值即由真（1）翻转为假（0）。",
+  "isPartOf": {
+    "@type": "Collection",
+    "name": "Counterexamples, Structural Paradoxes & Formal Source-Code Verification for the 17.37M-Line GRH Lean 4 Proof, 13.00M-Line FLT Lean 4 Proof, and 79-Page Navier–Stokes Blow-Up Paper",
+    "identifier": "https://doi.org/10.5281/zenodo.24444378",
+    "url": "https://zenodo.org/records/24444378"
+  },
+  "codeRepository": "https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples"
+}
+  </script>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --fg: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+  --code-bg: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.68;
+}
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2.2rem 1.4rem 3.5rem;
+}
+nav.breadcrumb {
+  font-size: 0.92rem;
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+}
+nav.breadcrumb a { color: var(--accent); text-decoration: none; }
+nav.breadcrumb a:hover { text-decoration: underline; }
+header.hero {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.8rem 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+h1.paper-title {
+  font-size: 1.62rem;
+  line-height: 1.35;
+  margin: 0 0 0.85rem 0;
+  color: #0b132b;
+}
+.subtitle {
+  font-size: 1.08rem;
+  color: var(--muted);
+  margin: 0 0 1rem 0;
+  font-weight: 500;
+}
+.meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  font-size: 0.93rem;
+  color: var(--muted);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.15rem;
+}
+a.btn {
+  display: inline-block;
+  padding: 0.52rem 1rem;
+  border-radius: 6px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--accent);
+}
+a.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+a.btn-secondary {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+section.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.35rem;
+}
+section.card h2 {
+  font-size: 1.22rem;
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+table.monograph-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+table.monograph-table th, table.monograph-table td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+table.monograph-table th {
+  background: var(--code-bg);
+  font-weight: 600;
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+.tag {
+  background: var(--code-bg);
+  color: var(--muted);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.82rem;
+}
+pre {
+  background: var(--code-bg);
+  padding: 0.9rem 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.86rem;
+}
+code {
+  background: var(--code-bg);
+  padding: 0.12rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+pre code { background: transparent; padding: 0; }
+footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 2rem;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="../index.html">← 返回合集总目录（全部 6 卷中英专著与复现套件）</a>
+    </nav>
+
+    <header class="hero">
+      <h1 class="paper-title">千万行级费马大定理形式化证明的内部算术结构断层、空域退化机制与数学家查错指南（纯闭式算术几何与形式逻辑专著）</h1>
+      <div class="meta-bar">
+        <span><strong>Author:</strong> 姚亭浩 / Tinghao Yao (yth / yuyoyth)</span>
+        <span><strong>Publication Date:</strong> 2026-11-22</span>
+        <span><strong>Format:</strong> Full-Text Vector PDF (36 pages)</span>
+        <span><strong>License:</strong> CC BY 4.0</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="02_FLT_13M_Lean_Paradox_and_Autopsy_ZH.pdf">下载全文矢量 PDF 专著（36 页，2.09 MB）</a>
+        <a class="btn btn-secondary" href="../en/02_FLT_13M_Lean_Paradox_and_Autopsy_EN.html">English Monograph (45-page Vector PDF)</a>
+        <a class="btn btn-secondary" href="https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples/blob/v1.0.0/zh/02_FLT_13M_Lean_Paradox_and_Autopsy_ZH.md">Markdown Source</a>
+        <a class="btn btn-secondary" href="https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples/tree/v1.0.0/reproduction/02_flt_13m_lean">Verification Suite</a>
+      </div>
+    </header>
+
+    <section class="card" id="abstract">
+      <h2>专著摘要 (Abstract)</h2>
+      <p class="abstract-text">本 36 页纯闭式算术几何与形式逻辑专著深入剖析 13,004,119 行费马大定理（FLT）Lean 4 形式化工程的主干证明链，严格区分顶层类型检查器可见的“静态签名可见层”与经典 Wiles–Taylor-Wiles–Ribet–Mazur–Frey 证明赖以成立的“跨阶段隐式算术耦合流”。源码追踪与零外部依赖 Lean 4 内核探针共同锁定四处核心算术结构断层：（1）Defs_FreyPackage.lean 将反事实丢番图等式 hFLT : a^p + b^p = c^p 直接内置于底空间结构体 FreyPackage；在 S_FreyPackage_frey_no_cofixed_small.lean（p = 5, 7, 13）与 S_FreyPackage_frey_no_cofixed_eleven.lean（p = 11）中，小素数 Mazur 无共不动同源线引理未进行任何椭圆曲线同源或伽罗瓦表示几何推理，而是直接调用预先导入的固定指数费马定理（fermatLastTheoremFive/Seven/Eleven/Thirteen）与 P.hFLT 对撞产生矛盾 False 并经由 False.elim 导出结论（在完全相同前提下可在 Lean 4.33.1 内核中证出 ∀ P : FreyPackage, P.p = 11 → (0 = 1)）。（2）Defs_ModularityPrep.lean 中的 IsModular(E) 用存在量词擦除了模水平 N 与导子无平方根基 Supp(abc) 的耦合绑定（使新形式水平 N_1 = 15 与旧形式倍增水平 N_2 = 105 不可区分），导致主降水平文件 S_FreyPackage_level_lowering_to_two.lean 第 129 行显式关闭未用变量警告（set_option linter.unusedVariables false），对模块化前提形参 hmod : IsModular P.freyCurve 的实际引用次数为 0。（3）在 S_FreyPackage_level_lowering_to_two_of_conductorLevel.lean 第 113–170 行中，奇素数消去归纳仅得 M | 2（M ∈ {1, 2}，丢失下界守卫 2 | M），代码遂在第 156–170 行于降水平引理内部提前调用终局零空间定理 S_2(Gamma_0(1)) = 0 与 S_2(Gamma_0(2)) = 0 触发 False.elim，非构造性地凭空生成水平 2 非零尖点形式。（4）裸整系数谓词 IsSemistableModel 未对局部／全局极小模型商空间规范化，在导子为 11 的半稳定椭圆曲线 E_11 : y^2 + y = x^3 - x^2 - 10x - 20（c_4 = 496, Delta = -11^5）上经 u = 2 有理同构缩放 (x, y) ↦ (4x, 8y) 后真值即由真（1）翻转为假（0）。</p>
+      <div class="tag-list"><span class="tag">费马大定理</span><span class="tag">Lean 4 形式化验证</span><span class="tag">Hellegouarch-Frey 曲线</span><span class="tag">Ribet 降水平定理</span><span class="tag">Mazur 同源定理</span><span class="tag">极小 Weierstrass 模型</span><span class="tag">空域爆炸短路</span></div>
+    </section>
+
+    <section class="card" id="highlights">
+      <h2>核心结构核查结论与闭式定理</h2>
+      <ul><li>小素数 p ∈ {5, 7, 11, 13} 的 Mazur 同源排斥引理零椭圆曲线几何推理，直接靠结构体内置 P.hFLT 与预设固定指数费马定理触发 False.elim 爆炸短路。</li><li>IsModular(E) 存在量词擦除模水平与导子根基绑定，主降水平定理开启 linter.unusedVariables false 后对形参 hmod 零引用。</li><li>降水平引理因丢失 2 | M 下界守卫，在引理内部提前调用终局零空间定理 S_2(Gamma_0(1)) = 0 与 S_2(Gamma_0(2)) = 0 经 False.elim 非构造性拼出水平 2 尖点形式。</li><li>裸整系数半稳定谓词 IsSemistableModel 在导子 11 椭圆曲线 E_11 的 u = 2 有理同构坐标变换 (x, y) ↦ (4x, 8y) 下发生真值翻转退化。</li></ul>
+    </section>
+
+    <section class="card" id="excerpt">
+      <h2>专著导论原文节选</h2>
+      <p>在现代算术几何与形式化数学的交汇处，一个核心的方法论问题是：当一个包含数万个模块、逾千万行形式化证明代码的库通过了底层类型检查器的静态核验时，这一结果究竟在多大程度上复现了原始数学证明的算术几何机理？</p><p>针对费马大定理（Fermat&#x27;s Last Theorem）的千万行级形式化工程（全库报告规模为 60,475 个模块、29,511 条定理与 1,450 个定义模块），本研究完全深入算术几何、椭圆曲线极小模型理论、伽罗瓦表示降水平机制与依值类型论的数学内部，通过逐模块追踪其核心定义与主干证明链，并结合导子为 11 的半稳定椭圆曲线试件及勾股三元组边界试件的精确算术检验，揭示出一套普遍存在于大型形式化证明中的深层结构机制。</p>
+      <p><a href="02_FLT_13M_Lean_Paradox_and_Autopsy_ZH.pdf"><strong>→ Read complete 36-page vector PDF monograph (02_FLT_13M_Lean_Paradox_and_Autopsy_ZH.pdf)</strong></a></p>
+    </section>
+
+    <section class="card" id="provenance">
+      <h2>所属永久归档合集与可复现验证套件</h2>
+      <p>
+        This monograph is published as part of the open-access bilingual collection
+        <em>Counterexamples, Structural Paradoxes &amp; Formal Source-Code Verification for the 17.37M-Line GRH Lean 4 Proof, 13.00M-Line FLT Lean 4 Proof, and 79-Page Navier–Stokes Blow-Up Paper</em>:
+      </p>
+      <ul>
+        <li><strong>Zenodo Archival Collection (v1.0.0):</strong> <a href="https://doi.org/10.5281/zenodo.24444378">https://doi.org/10.5281/zenodo.24444378</a> (<a href="https://zenodo.org/records/24444378">Record 24444378</a>; Concept DOI: <a href="https://doi.org/10.5281/zenodo.24444377">10.5281/zenodo.24444377</a>)</li>
+        <li><strong>Source &amp; Zero-Dependency Verification Repository:</strong> <a href="https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples">https://github.com/yuyoyth/lean-grh-flt-ns-counterexamples</a> (immutable tag <code>v1.0.0</code>, path <code>reproduction/02_flt_13m_lean</code>)</li>
+      </ul>
+    </section>
+
+    <footer>
+      Open-Access Scholarly Monograph · CC BY 4.0 · <a href="../index.html">Collection Home</a> · <a href="02_FLT_13M_Lean_Paradox_and_Autopsy_ZH.pdf">Direct PDF</a>
+    </footer>
+  </div>
+</body>
+</html>
